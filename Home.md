@@ -1,13 +1,15 @@
 This wiki accompanies a new LAST architecture design and implementation.
 
-The following entities are recognized:
+# Entities
 * _Unit-control_ machines: each of the **_last01[ew]_** .. **_last12[ew]_** computers
 * _Last-controll_ machines: either **_last0_** or any other machine with access to the **LAST** network
 
-The main goals for new architecture are:
+# Goals
 * Preserve the operational parts (actual hardware control) of the existent _MATLAB_ drivers
 * Define the [LAST inter process protocol (LIPP)](the_last_inter_process_protocol) between _Python_ and _MATLAB_ processes living on a _unit-control_ machine.
-* Define the following processes and the APIs they serve, on each _unit-control_ machine:
+
+# Processes and APIs
+## On the _unit-control_ machines
   * One _Python_ process (probably using [FastAPI](https://fastapi.tiangolo.com/)) per _unit-control_ machine:
     * Is the SINGLE contact point to the **_Unit_** on each **last** machine
     * Spawns the relevant _MATLAB_ **_driver-processes_**
@@ -22,6 +24,6 @@ The main goals for new architecture are:
       * One mount **_driver-processes_** serving the [Mount LIPP API](the_last_mount_lipp_api).
         * **_NOTE_**: The mount axis controllers are connected either to the Eastern or Western last computers.  The mount driver process on the machine without direct access to the mount controllers will forward the [Mount LIPP API](the_last_mount_lipp_api) requests via the [Mount REST API](the_last_mount_rest_api) to the peer machine.
  
-* On the central control machine **last0** (actually on any machine with network access to the **LAST** network)
+## On the _central-control_ machine(s)
   * One _Python_ RESTfull **_UnitGroup_** process that implements the [UnitGroup REST API](the_unit_group_rest_api) and communicates with any number of **_Units_** via the [Unit REST API](the_unit_rest_api)
 
