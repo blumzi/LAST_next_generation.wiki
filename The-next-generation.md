@@ -6,7 +6,7 @@ This wiki accompanies a new LAST architecture design and implementation.
 
 # Goals
 * Preserve the operational parts (actual hardware control) of the existent _MATLAB_ drivers
-* Define the [LAST inter process protocol (LIPP)](the_last_inter_process_protocol) between _Python_ and _MATLAB_ processes living on a _unit-control_ machine.
+* Define the [LAST inter process protocol (LIPP)](https://github.com/blumzi/LAST_next_generation/wiki/The-LAST-Inter-Process-Protocol) between _Python_ and _MATLAB_ processes living on a _unit-control_ machine.
 
 # Processes and APIs
 ## On the _unit-control_ machines
@@ -14,11 +14,11 @@ This wiki accompanies a new LAST architecture design and implementation.
     * Is the SINGLE contact point to the **_Unit_** on each **last** machine
     * Spawns the relevant _MATLAB_ **_driver-processes_**
     * Serves the [Unit REST Api](the_unit_rest_api) over the network
-    * Dispatches [LIPP](the_last_inter_process_protocol) API requests to the **_driver-processes_**
+    * Dispatches [LIPP](https://github.com/blumzi/LAST_next_generation/wiki/The-LAST-Inter-Process-Protocol) API requests to the **_driver-processes_**
     * Serves the [PSwitch REST API](the_last_power_switch_api) over the network and talks directly to the power switches
   * One or two _MATLAB_ **_driver-processes_** per each device:
     * Have _exclusive_ control to the device (via serial port or SDK), thus obsoleting the need for locks.
-    * Get device-specific API requests over [LIPP](the_last_inter_process_protocol) from the **_Unit_** process, as follows
+    * Get device-specific API requests over [LIPP](https://github.com/blumzi/LAST_next_generation/wiki/The-LAST-Inter-Process-Protocol) from the **_Unit_** process, as follows
       * Two camera **_driver-processes_** serving the [Camera LIPP API](the_last_camera_lipp_api)
       * Two focuser **_driver-processes_** serving the [Focuser LIPP API](the_last_focuser_lipp_api)
       * One mount **_driver-processes_** serving the [Mount LIPP API](the_last_mount_lipp_api).
