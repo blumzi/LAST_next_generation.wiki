@@ -1,4 +1,4 @@
-This wiki accompanies a new **LAST **device control architecture design and implementation.
+This wiki accompanies a new **LAST** device control architecture design and implementation.
 
 # Entities
 * _Unit-control_ machines: each of the **_last01[ew]_** .. **_last12[ew]_** computers
