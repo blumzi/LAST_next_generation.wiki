@@ -1,8 +1,10 @@
-This wiki accompanies a new LAST architecture design and implementation.
+This wiki accompanies a new LAST device control architecture design and implementation.
 
 # Entities
 * _Unit-control_ machines: each of the **_last01[ew]_** .. **_last12[ew]_** computers
 * _Last-controll_ machines: either **_last0_** or any other machine with access to the **LAST** network
+* _Unit-API_ process: One _Python_ process per _unit-control_ machine serving [Unit REST Api](the_unit_rest_api) over the network
+* _Device-driver_ process: One _MATLAB_ process per each equipment item on a _unit-control_ machine.
 
 # Goals
 * Preserve the operational parts (actual hardware control) of the existent _MATLAB_ drivers
