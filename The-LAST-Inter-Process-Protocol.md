@@ -56,7 +56,7 @@ The packet contents are `JSON` formatted (see below)
   * When it wants to stop a request (e.g. `camera.stop_exposure()`)
   * When it wants to instruct the **_device-driver_** to abort whatever it is doing (e.g. `focuser.abort()`)
   * When it wants the **_device-driver_** to quit and exit (e.g. `camera.quit()`)
-
+* This is control protocoll.  Although the MTU (maximal transfer Unit) is larke (more than 128KB)
 ## Packet types
 We recognize the following packet types:
 * Request packet - (**_Unit_** to **_device-driver_**) Delivers a request with unique `RequestId` to the **_device-driver_**.
