@@ -51,7 +51,7 @@ The packet contents are `JSON` formatted (see below)
 ## Guidelines
 * Only one request will be in-process at any given time
 * Every request will carry a unique `RequestId` field.
-* The **_device-driver_** will send a response within a pre-defined (TBD) period of time.  Failure to do so will signal to the **_Unit_** that the connection is broken.
+* The **_device-driver_** **MUST** send a response within a pre-defined (TBD) period of time.  Failure to do so will signal to the **_Unit_** that the connection is broken.  The `Response` field may be empty (`null`), but **MUST** be present.
 * The **_Unit_** will usually wait for the **_device-driver_** to send a response before sending a new request, except:
   * When it wants to stop a request (e.g. `camera.stop_exposure()`)
   * When it wants to instruct the **_device-driver_** to abort whatever it is doing (e.g. `focuser.abort()`)
