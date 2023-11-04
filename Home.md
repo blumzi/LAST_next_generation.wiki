@@ -7,9 +7,11 @@ Each **LAST** **_Unit_** includes:
 * Two IP-controlled power switching units
 * Two computers, each controlling:
   * Two astronomical cameras
-  * Two focusers
+  * Two motorized focusers
 
-This wiki suggests a new architecture for distributed control of:
-* The astronomical **_Units_**
+There is one control computer (**_last0_**) in charge of:
 * The enclosure
 * The weather stations
+* Central database
+
+This wiki suggests a distributed control scheme where software either on **_last0_** (or any machine with access to the **LAST** network) will have RESTful API control of the various components.
