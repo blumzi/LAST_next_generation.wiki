@@ -67,7 +67,7 @@ We recognize the following packet types:
 
 ### Request packets
 
-** how do you know how many output arguments?**
+__how do you know how many output arguments?__
 
 ```javascript
 {
