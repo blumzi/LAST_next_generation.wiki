@@ -2,10 +2,6 @@
 
 ## Focuser
 
-### Name
-
-Focuser driver name is: focuser\_last.\<Node\>.\<Mount\>.\<Camera\>
-
 ### Configuration
 
 * config.\<Mount\>.\<Telescope\>.Focuser.Computer - Computer name.
