@@ -12,7 +12,7 @@ Each **LAST** **_Unit_** includes:
 
 There is one control computer (**_last0_**) in charge of:
 * The enclosure
-* The weather stations
+* The weather stations **Change: we need a single weather computer for site - until its ready it will be physically on last0**
 * Central database
 
 ## What's all this about?
