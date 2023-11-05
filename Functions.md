@@ -46,8 +46,8 @@ If abs(Position-PrevPosition)>0 and LastCommandTimeTag<PrevPositionTimeTag: Focu
 
 
 <table border=1>
-<th> Driver/process <th> Name     <th> Inputs      <th> Outputs          <th> description/theory
-<td> Focus          <td> getPos   <td> null        <td> CurrentPosition  <td> If alive and known return CurrentPosition, else return NaN
-<td>                <td> Limits   <td> null        <td> LowerLimit, UpperLimit <td>
-<td>                <td> setPos   <td> Position, Behavior <td>           <td> 
+<th> Driver/process <th> Name     <th> Inputs      <th> Outputs          <th> description/theory<tr>
+<td> Focus          <td> getPos   <td> null        <td> CurrentPosition  <td> If alive and known return CurrentPosition, else return NaN<tr>
+<td>                <td> Limits   <td> null        <td> LowerLimit, UpperLimit <td>  <tr>
+<td>                <td> setPos   <td> Position, Behavior <td>           <td>     <tr>
 </table>
