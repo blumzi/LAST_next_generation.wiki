@@ -92,20 +92,36 @@ __how do you know how many output arguments?__
 ```javascript
 {
   RequestId:        integer
-  RequestTime:      datetime
-  ResponseTime:     datetime
   Response:         "json-encoded response"
   Error:            "string"
   ErrorReport:      "string"
+  Timing: {
+    Request: {
+      Sent:         datetime
+      Received:     datetime
+    }
+    Response {
+      Sent:         datetime
+      Received:     datetime
+    }
+  }
 }
 ```
 * The `RequestId` is the same as in the request.  An out-of-sequence `RequestId` signals the dialog between the **_Unit_** and the **_device-driver_** is **BOTCHED** (what should it do ?!?)
 * The `ResponseTime` is the date and time when the response was sent
-* If an error occurred:
-  * The `Error` field contains the error message
-  * The `ErrorReport` field contains a stack trace of the error
-  * The `Response` field must be disregarded.
-* If no error occured:
-  * The `Error` field will be empty (`null`)
-  * The `ErrorReport` field will be disregarded
-  * The `Response` field contains the `JSON` encoded return value of the method in the respective `RequestId` request.
+* Errors can be either:
+  * _Driver_ errrors: The driver decided that an error occurred (e.g. lost communication with the device).  The error message is sent in the `Error` field.
+  * _Runtime_ errors: A runtime error occurred within the driver code (e.g. exception).  The exception message is sent in the `Error` field and the stack trace in the `ErrorReport` field
+  * If an error occurred:
+    * The `Error` field contains the error message.
+    * The `ErrorReport` field contains a stack trace in case the error was actually an exception.
+    * The `Response` field must be disregarded.
+  * If no error occured:
+    * The `Error` field will be empty (`null`)
+    * The `ErrorReport` field will be disregarded
+    * The `Response` field contains the `JSON` encoded return value of the method in the respective `RequestId` request.
+* The `Timing` field will record (in the same time-domain)
+  * `Request.Sent` - when the request was sent by the **_Unit_**
+  * `Request.Received` - when the request was received by the **_device-driver_**
+  * `Response.Sent` - when the response was sent by the **_device-driver_**
+  * `Response.Received` - when the response was received by the **_Unit_**
