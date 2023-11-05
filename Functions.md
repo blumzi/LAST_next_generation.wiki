@@ -9,8 +9,10 @@
 * config.<Mount>.<Telescope>.Focuser.PosAfterCalibrate - Starting position after calibrate
 * config.<Mount>.<Telescope>.Focuser.PosAt20deg - Estimated position at 20deg.
 * config.<Mount>.<Telescope>.Focuser.DPosDt - dPos/dt (ticks/deg)
+* config.<Mount>.<Telescope>.Focuser.TickPerSec - expected time it  takes the focuser to move [Tocks per second]
 * config.<Mount>.<Telescope>.Focuser.QueryTime - Query the focuser every X [s]. The default is 10.
 * config.<Mount>.<Telescope>.Focuser.LogLevel - Log file level
+
 
 ### Driver
 
@@ -22,6 +24,7 @@ The physical address (USB) of each focuser is stated in the configuration (confi
 
 Focuser status:
 * idle
+* NotReached - idle, but last position request was not finalized.
 * moving
 * stack
 * notconnected
@@ -35,7 +38,7 @@ The state machine holds the following parameters:
 * [LastCommand, LastCommandTimeTag]
 * [Limits, LimitsTimeTag]
 * [Position, PositionTimeTag]
-* [PrevPosition, PrevPositionTimeTag] - a previous position that is different than current position.
+* [PrevPosition, PrevPositionTimeTag] - a previous position that is different than the current position.
 
 
 If connected the 
@@ -49,5 +52,5 @@ If abs(Position-PrevPosition)>0 and LastCommandTimeTag<PrevPositionTimeTag: Focu
 <th> Driver/process <th> Name     <th> Inputs      <th> Outputs          <th> description/theory<tr>
 <td> Focus          <td> getPos   <td> null        <td> CurrentPosition  <td> If alive and known return CurrentPosition, else return NaN<tr>
 <td>                <td> Limits   <td> null        <td> LowerLimit, UpperLimit <td>  <tr>
-<td>                <td> setPos   <td> Position, Behavior <td>           <td>     <tr>
+<td>                <td> setPos   <td> Position, Type <td> Sucess          <td> Type=simple, set and forget; Type=set and check internally that focus reached the position <tr>
 </table>
