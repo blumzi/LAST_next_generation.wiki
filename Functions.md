@@ -9,7 +9,7 @@
 * config.\<Mount\>.\<Telescope\>.Focuser.PosAfterCalibrate - Starting position after calibrate
 * config.\<Mount\>.\<Telescope\>.Focuser.PosAt20deg - Estimated position at 20deg.
 * config.\<Mount\>.\<Telescope\>.Focuser.DPosDt - dPos/dt (ticks/deg)
-* config.\<Mount\>.\<Telescope\>.Focuser.TickPerSec - expected time it  takes the focuser to move [Tocks per second]
+* config.\<Mount\>.\<Telescope\>.Focuser.TickPerSec - expected time it  takes the focuser to move [Ticks per second]
 * config.\<Mount\>.\<Telescope\>.Focuser.QueryTime - Query the focuser every X [s]. The default is 10.
 * config.\<Mount\>.\<Telescope\>.Focuser.LogLevel - Log file level
 
@@ -26,13 +26,13 @@ Focuser status:
 * idle
 * NotReached - idle, but last position request was not finalized.
 * moving
-* stack
+* stuck
 * notconnected
 * unknown 
 
 The status is tagged with a time stamp.
 
-The focuser driver keeps the FocuserStateMachine.
+The focuser driver keeps the FocuserStateMachine [? _Is this a state machine or a status vector?_ Status =/= State].
 The state machine holds the following parameters:
 * [Status, StatusTimeTag]
 * [LastCommand, LastCommandTimeTag]
@@ -41,7 +41,8 @@ The state machine holds the following parameters:
 * [PrevPosition, PrevPositionTimeTag] - a previous position that is different than the current position.
 
 
-If connected the 
+If connected the _??_
+
 When state is not notconnected, query the focuser state every config.<Mount>.<Telescope>.Focuser.QueryTime [s].
 During the query, if state==idle then, query also Position.
 
@@ -54,3 +55,5 @@ If abs(Position-PrevPosition)>0 and LastCommandTimeTag<PrevPositionTimeTag: Focu
 <td>                <td> Limits   <td> null        <td> LowerLimit, UpperLimit <td>  <tr>
 <td>                <td> setPos   <td> Position, Type <td> Sucess          <td> Type=simple, set and forget; Type=set and check internally that focus reached the position <tr>
 </table>
+
+Is Calibrate an exported command?
