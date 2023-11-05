@@ -4,14 +4,14 @@
 
 ### Configuration
 
-* config.\<Mount\>.<Telescope>.Focuser.Computer - Computer name.
-* config.<Mount>.<Telescope>.Focuser.Address - USB address
-* config.<Mount>.<Telescope>.Focuser.PosAfterCalibrate - Starting position after calibrate
-* config.<Mount>.<Telescope>.Focuser.PosAt20deg - Estimated position at 20deg.
-* config.<Mount>.<Telescope>.Focuser.DPosDt - dPos/dt (ticks/deg)
-* config.<Mount>.<Telescope>.Focuser.TickPerSec - expected time it  takes the focuser to move [Tocks per second]
-* config.<Mount>.<Telescope>.Focuser.QueryTime - Query the focuser every X [s]. The default is 10.
-* config.<Mount>.<Telescope>.Focuser.LogLevel - Log file level
+* config.\<Mount\>.\<Telescope\>.Focuser.Computer - Computer name.
+* config.\<Mount\>.\<Telescope\>.Focuser.Address - USB address
+* config.\<Mount\>.\<Telescope\>.Focuser.PosAfterCalibrate - Starting position after calibrate
+* config.\<Mount\>.\<Telescope\>.Focuser.PosAt20deg - Estimated position at 20deg.
+* config.\<Mount\>.\<Telescope\>.Focuser.DPosDt - dPos/dt (ticks/deg)
+* config.\<Mount\>.\<Telescope\>.Focuser.TickPerSec - expected time it  takes the focuser to move [Tocks per second]
+* config.\<Mount\>.\<Telescope\>.Focuser.QueryTime - Query the focuser every X [s]. The default is 10.
+* config.\<Mount\>.\<Telescope\>.Focuser.LogLevel - Log file level
 
 
 ### Driver
