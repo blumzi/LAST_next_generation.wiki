@@ -4,7 +4,7 @@
 
 ### Configuration
 
-* config.<Mount>.<Telescope>.Focuser.Computer - Computer name.
+* config.\<Mount\>.<Telescope>.Focuser.Computer - Computer name.
 * config.<Mount>.<Telescope>.Focuser.Address - USB address
 * config.<Mount>.<Telescope>.Focuser.PosAfterCalibrate - Starting position after calibrate
 * config.<Mount>.<Telescope>.Focuser.PosAt20deg - Estimated position at 20deg.
