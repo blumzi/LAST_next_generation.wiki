@@ -18,9 +18,9 @@ We'll use [UDP](https://en.wikipedia.org/wiki/User_Datagram_Protocol) over [UNIX
 1. The Unit server process is started, either manually or as a `systemd` service.  The process:
   * Creates one _LIPP-socket_ (actually [UNIX Domain Sockets](https://en.wikipedia.org/wiki/Unix_domain_socket) in the _abstract socket namespace_ (search for _abstract_ [here](https://manpages.ubuntu.com/manpages/trusty/man7/unix.7.html))) per **_driver-process_**.
     * On the East machine `<equip-id>` is `1` and `2`, on the West machine `<equip-id>` is `3` and `4`.
-    * `\0lipp-mount-socket` - the mount device-driver socket.
-    * `\0lipp-camera-socket-<equip-id>` - camera device-driver sockets.
-    * `\0lipp-focuser-socket-<equip-id>` - focuser device-driver sockets
+    * `\0lipp-mount-socket` - the mount **_device-driver_** socket.
+    * `\0lipp-camera-socket-<equip-id>` - camera **_device-driver_** sockets.
+    * `\0lipp-focuser-socket-<equip-id>` - focuser **_device-driver_** sockets
   * Spawns the _MATLAB_ **_device-driver_** processes, passing the respective socket path as a parameter.
   * Waits for `driver-ready` packets from each of the **_device-driver_** processes on the respective _LIPP-socket_.  If no such packet is received within a reasonable timeout (TBD), the **_device-driver_** is tagged as `not-available`.
   * Starts listening for [Unit REST API](last_unit_rest_api) on a well known socket (TBD)
