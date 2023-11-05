@@ -66,6 +66,9 @@ We recognize the following packet types:
 ## Packet formats
 
 ### Request packets
+
+** how do you know how many output arguments?**
+
 ```javascript
 {
   RequestId:        integer
